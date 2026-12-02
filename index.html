@@ -336,18 +336,27 @@ if(new URLSearchParams(location.search).has("revista")){try{history.replaceState
 new ResizeObserver(()=>{if(MG.m&&mdlg.open)build()}).observe($("mstage"));
 
 /* me gusta: tu corazón se guarda en tu dispositivo y el total se comparte con un contador gratuito (counterapi.dev) */
-const LK={ns:"ceip-nsra-asuncion",cnt:{}};
-const lkUrl=(i,act)=>"https://api.counterapi.dev/v1/"+LK.ns+"/revista-"+(i+1)+"-megusta"+(act?"/"+act:"");
+const LK={ns:"ceip-nsra-asuncion",cnt:{},up:{},dn:{},err:[]};
+try{Object.assign(LK.cnt,JSON.parse(localStorage.getItem("mag-cnt")||"{}"))}catch(e){}
+const DBG=new URLSearchParams(location.search).get("debug")==="1";
+const lkKey=(i,k)=>"revista"+(i+1)+k;
+/* un solo servicio, para que el número sea siempre el mismo (para añadir otro como respaldo, ver contador de visitas) */
+const PROV=[
+{n:"abacus",hit:k=>"https://abacus.jasoncameron.dev/hit/"+LK.ns+"/"+k,get:k=>"https://abacus.jasoncameron.dev/get/"+LK.ns+"/"+k,val:j=>j.value}];
 function lkFetch(url){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),5000);
-return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(r=>{clearTimeout(t);if(r.status===404||r.status===400)return{count:0};if(!r.ok)throw new Error(r.status);return r.json()})}
-function loadCounts(){MAGS.forEach((m,i)=>lkFetch(lkUrl(i)).then(j=>{const v=Number(j.count);if(isFinite(v)){LK.cnt[i]=Math.max(0,v);paintLikes()}}).catch(()=>{}))}
+return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(r=>{clearTimeout(t);if(r.status===404||r.status===400)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+const lkV=(p,j)=>{if(j==null)return 0;const v=Number(p.val(j));if(!isFinite(v))throw new Error("respuesta rara");return v};
+function lkNote(m){LK.err.push(m);try{console.warn("likes:",m)}catch(e){}if(DBG){let e=document.getElementById("lkdbg");if(!e){e=document.createElement("pre");e.id="lkdbg";e.style.cssText="font:11px monospace;white-space:pre-wrap;background:#fff;color:#900;padding:6px;margin:6px 0";const h=document.querySelector(".shelf");if(h)h.appendChild(e)}e.textContent="DIAGNÓSTICO\n"+LK.err.join("\n")}}
+async function lkLoad(i){for(const p of PROV){try{const u=lkV(p,await lkFetch(p.get(lkKey(i,"u")))),d=lkV(p,await lkFetch(p.get(lkKey(i,"d"))));LK.cnt[i]=Math.max(0,u-d);try{localStorage.setItem("mag-cnt",JSON.stringify(LK.cnt))}catch(e){}paintLikes();if(DBG)lkNote("revista "+(i+1)+": OK con "+p.n+" ("+u+"-"+d+")");return}catch(e){lkNote("revista "+(i+1)+" "+p.n+": "+(e&&e.message||e))}}}
+async function lkHit(i,k){for(const p of PROV){try{const j=await lkFetch(p.hit(lkKey(i,k)));if(j!=null||p.n!=="abacus"){if(DBG)lkNote("voto: OK con "+p.n);return p.n}}catch(e){lkNote("voto "+p.n+": "+(e&&e.message||e))}}}
+function loadCounts(){MAGS.forEach((m,i)=>lkLoad(i))}
 function getLikes(){try{return JSON.parse(localStorage.getItem("mag-likes")||"[]")}catch(e){return[]}}
 function lkTxt(i,on){const n=LK.cnt[i];return(on?"♥":"♡")+(n>0?" "+n:"")}
 function paintLikes(){const L=getLikes();document.querySelectorAll(".mlike").forEach(b=>{const i=+b.dataset.i,on=L.includes(i);b.classList.toggle("on",on);b.textContent=lkTxt(i,on);b.setAttribute("aria-pressed",on)});
 if(MG.m){const i=MAGS.indexOf(MG.m),on=L.includes(i);$("mlk").textContent=lkTxt(i,on);$("mlk").style.color=on?"#ff5c8a":"#fff";$("mlk").setAttribute("aria-pressed",on)}}
 function likeMag(i){let L=getLikes();const on=L.includes(i);L=on?L.filter(x=>x!==i):L.concat(i);try{localStorage.setItem("mag-likes",JSON.stringify(L))}catch(e){}
 if(LK.cnt[i]!=null)LK.cnt[i]=Math.max(0,LK.cnt[i]+(on?-1:1));paintLikes();
-lkFetch(lkUrl(i,on?"down":"up")).then(j=>{const v=Number(j.count);if(isFinite(v)){LK.cnt[i]=Math.max(0,v);paintLikes()}}).catch(()=>{});
+lkHit(i,on?"d":"u").then(()=>lkLoad(i));
 const el=document.querySelector('.mlike[data-i="'+i+'"]');if(el&&!on){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}}
 $("mlk").onclick=()=>{if(MG.m){likeMag(MAGS.indexOf(MG.m));const b=$("mlk");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}};
 async function openMag(i,top){const m=CURM[i]||MAGS[i];if(!m)return;
