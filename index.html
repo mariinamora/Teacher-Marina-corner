@@ -117,6 +117,42 @@ header.hero{padding:clamp(10px,2vw,18px) 0 clamp(8px,1.5vw,14px)}
 .profile{padding:clamp(10px,2vw,16px);margin-top:4px}
 .avatar{width:clamp(52px,9vw,72px);height:clamp(52px,9vw,72px)}
 h2.sec{margin:20px 0 12px}
+
+/* ===== visor de revistas ===== */
+.shelf{margin:16px 0 8px;border-radius:14px;padding:12px 12px 14px;background:linear-gradient(#efe3cd,#e4d4b6);box-shadow:inset 0 0 0 6px #a37647,inset 0 8px 18px #0000002e;border:0}
+.shelf-h{text-align:center;font:600 17px Fraunces,Georgia,serif;margin:4px 0 2px;color:#4a3118}.shelf-h .vote{display:block;margin:8px auto 0;padding:6px 12px;border-radius:99px;background:#e91e63;color:#fff;font:700 13px Inter,system-ui,sans-serif;width:fit-content;max-width:100%}.shelf-h small{display:block;font:400 12.5px Inter,system-ui,sans-serif;color:#6b5236}
+.sh-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,24px);align-items:end;padding:14px clamp(12px,4vw,34px) 36px;margin-top:4px}
+.sh-row:after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:34px;border-radius:3px;background:linear-gradient(#c99a63,#9c6e3f 70%,#7d5530);box-shadow:0 6px 10px #0004,inset 0 2px 0 #e6c28f;z-index:0}
+.mcov{position:relative;z-index:1;background:none;border:0;padding:0;cursor:pointer;text-align:center;transition:transform .25s;min-width:0}
+.mcov:hover,.mcov:focus-visible{transform:translateY(-8px) rotate(-1.5deg)}
+.mcov img{width:100%;aspect-ratio:595/842;object-fit:cover;display:block;border-radius:2px 5px 5px 2px;box-shadow:-3px 3px 0 #0002,0 6px 12px #1c1b3a40;border-left:4px solid #00000026}
+.mcov span{position:absolute;left:-4px;right:-4px;top:calc(100% + 6px);font-size:clamp(10.5px,2.8vw,13px);font-weight:600;line-height:1.15;color:#fff6e3;text-shadow:0 1px 2px #0008;pointer-events:none}
+
+.mw{position:relative;min-width:0;z-index:1}.mw .mcov{width:100%}
+.mlike{position:absolute;top:5px;right:5px;z-index:3;min-width:30px;height:30px;padding:0 8px;border-radius:99px;border:0;background:#fffdf6e6;color:#c2185b;font-size:14px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 6px #0004;transition:transform .2s}
+.mlike:hover{transform:scale(1.15)}.mlike.on{background:#e91e63;color:#fff}
+@keyframes pop{40%{transform:scale(1.4)}}.mlike.pop,.mbtn.pop{animation:pop .35s}
+dialog.magdlg{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;background:#14122c;color:#fff;overflow:hidden}
+dialog.magdlg[open]{display:flex;flex-direction:column}
+dialog.magdlg::backdrop{background:#14122c}
+.mbar{display:flex;gap:8px;align-items:center;padding:10px 12px;flex:none}
+.mbar h3{flex:1;font:600 17px Fraunces,Georgia,serif;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbtn{border:1.5px solid #ffffff66;background:transparent;color:#fff;border-radius:99px;min-width:40px;height:40px;padding:0 12px;cursor:pointer;font-size:16px;line-height:1}
+.mbtn:hover,.mbtn:focus-visible{background:#ffffff26}.mbtn[hidden]{display:none}
+#mstage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+#book{position:relative;width:var(--pw);height:var(--ph);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+#book.spread{width:calc(var(--pw)*2)}
+.leaf{position:absolute;top:0;left:0;width:var(--pw);height:var(--ph);perspective:2600px;perspective-origin:50% 50%}
+#book.spread .leaf{left:50%;perspective-origin:0 50%}
+.st{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.sf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#fffdf6;background-size:var(--pw) var(--ph);background-repeat:no-repeat}
+.sb{transform:rotateY(180deg)}
+.sf:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0);pointer-events:none}
+#book:not(.spread) .sb{background-color:#e9e3d2}
+#book.spread:after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - var(--pw)*.07);width:calc(var(--pw)*.14);pointer-events:none;z-index:999;background:linear-gradient(to right,#0000,#00000030 50%,#0000)}
+.mfoot{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 12px 14px;flex:none}
+.mfoot span{min-width:130px;text-align:center;font-size:14px;color:#ffffffcc}
+.mhint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:#ffffffa0;pointer-events:none;transition:opacity .6s}
 </style>
 </head>
 <body>
@@ -152,6 +188,7 @@ h2.sec{margin:20px 0 12px}
 </main>
 <footer>Las fotos se publican solo con autorización de las familias, sin apellidos y con las caras del alumnado difuminadas.</footer>
 
+<dialog id="magdlg" class="magdlg" aria-label="Visor de revista"><div class="mbar"><h3 id="mtitle">Revista</h3><button class="mbtn" id="mlk" aria-label="Me gusta" title="Me gusta"></button><button class="mbtn" id="msnd" aria-label="Sonido" title="Sonido al pasar página">🔊</button><button class="mbtn" id="mfs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="mbtn" id="mtab" aria-label="Abrir en pestaña nueva" title="Abrir en pestaña nueva" hidden>↗</button><button class="mbtn" id="mx" aria-label="Cerrar">✕</button></div><div id="mstage"><div id="book"></div><div class="mhint" id="mhint">Desliza o toca los bordes para pasar la hoja</div></div><div class="mfoot"><button class="mbtn" id="mprev" aria-label="Página anterior">‹</button><span id="mpos"></span><button class="mbtn" id="mnext" aria-label="Página siguiente">›</button></div></dialog>
 <dialog id="dlg" aria-label="Detalle de la publicación"><button class="x" onclick="dlg.close()" aria-label="Cerrar">✕</button><div class="dbody" id="dbody"></div></dialog>
 
 <script>
@@ -159,7 +196,15 @@ const STAGES={little:{n:"Infantil",a:"3–5 años",c:"st-little",col:["#ffb9a8",
 adv:{n:"1er ciclo Primaria",a:"1º–2º Primaria",c:"st-adv",col:["#bfe3ff","#d9ccf7"],ic:'<path d="M50 8l11 28 30 2-23 19 8 29-26-16-26 16 8-29L9 38l30-2z" fill="#fff"/>'},
 unlocked:{n:"ESO",a:"1º–2º ESO",c:"st-unlocked",col:["#2a2860","#8d78e0"],ic:'<rect x="22" y="44" width="56" height="42" rx="10" fill="#fff"/><path d="M34 44V32a16 16 0 0132 0v12" stroke="#fff" stroke-width="8" fill="none"/>'}};
 /* ====== CONTENT: edit only this block ====== */
+const MAGS=[
+{by:"Eduard y Esteban",n:8,d:"mag/m1-",t:"mag/t1.jpg"},
+{by:"Habib y Francisco",n:8,d:"mag/m2-",t:"mag/t2.jpg"},
+{by:"Irene y Ana",n:8,d:"mag/m3-",t:"mag/t3.jpg"},
+{by:"Carmen y Mary",n:8,d:"mag/m4-",t:"mag/t4.jpg"},
+{by:"Noelia y Ainara",n:8,d:"mag/m5-",t:"mag/t5.jpg"},
+{by:"Musta y Moha",n:8,d:"mag/m6-",t:"mag/t6.jpg"}];
 let POSTS=[
+{id:"p11",title:"¡Hemos creado nuestra revista… en inglés! 📖✨",date:"2026-12-02",stage:"unlocked",course:"2º ESO",cat:"Proyecto",type:"Revista digital",short:"6 parejas, 6 revistas y mucho inglés de verdad. ¡Hojéalas y vota tu favorita! 👀",content:"Desde septiembre, 2.º de ESO ha trabajado por parejas en una revista digital en inglés. ¡Hoy la hemos terminado! Toca una y pasa las hojas ☝️\n📝 Escribimos para cosas distintas: perfiles, entrevistas, consejos sobre mascotas, cómics y quizzes\n🌍 Investigamos «A Day in…» y lo comparamos con nuestra vida en Arboleas\n🗓️ Planificamos un trabajo largo: repartir tareas, organizar el tiempo y dejar margen para revisar\n🤝 Colaboramos en Google Docs y Canva, comentando y pactando los cambios\n✅ Revisamos y corregimos nuestros textos con una rúbrica\n🎤 Lo presentamos en pareja, ayudándonos a seguir en inglés\n🪞 Y evaluamos cómo habíamos trabajado\n¿Cuál conseguirá más ♥? ¡Vota con tu me gusta! 😍",cover:"img/revistas.jpg",gallery:[],mags:MAGS,embed:"",links:[],tags:["revistas","2º ESO","Canva","trabajo en pareja","colaboración"],featured:false,real:true},
 {id:"p9",title:"Room on the Broom en 3D… ¡y desayuno terrorífico!",date:"2026-10-29",stage:"adv",course:"1º–2º Primaria",cat:"Cuentos",type:"Manualidad y celebración",short:"¡Brujas que vuelan en 3D y un desayuno de miedo! Gracias, familias, por currároslo tanto 🎃",content:"¡Vaya semana de Halloween en 1er ciclo! 🎃\n🧹 Room on the Broom, ¡en 3D! Primero leímos el cuento y después creamos nuestra propia escena en 3D para que la bruja y sus amigos volaran de verdad. Mientras hacíamos la manualidad, repasamos los valores del cuento: la amistad, la generosidad, la gratitud y el ayudarnos unos a otros.\n👻 Y llegó el desayuno terrorífico: sándwiches con cara de Jack Skellington, ataúdes, momias de hojaldre con ojos, galletas monstruosas… ¡y hasta gusanitos de gominola!\nFamilias, ¡qué pasada! 🙌 Os lo habéis currado un montón: cada plato era de película (de terror, pero de las buenas). Gracias, GRACIAS, por el tiempo, el cariño y las ganas que habéis puesto. Los peques lo disfrutaron muchísimo y yo, ¡también!",cover:"img/broom3d.jpg",gallery:["img/mummy.jpg","img/jack1.jpg","img/cook.jpg","img/coffin.jpg","img/witch.jpg","img/skel.jpg","img/ghost.jpg","img/plate.jpg","img/teach.jpg","img/table.jpg"],embed:"",links:[],tags:["Halloween","cuentos","valores","manualidad 3D","desayuno terrorífico","familias"],featured:false,real:true},
 {id:"p8",title:"Wednesday Escape Room: ¡escapa de la casa encantada!",date:"2026-10-28",stage:"unlocked",course:"1º–2º ESO",cat:"Escape room",type:"Reto gamificado",short:"Seis pruebas, pistas escondidas por el cole y una llave por equipo: ESO al rescate de Wednesday 🗝️",content:"¡Misión cumplida, ESO! 🕸️ El 28 de octubre convertimos el cole en una casa encantada y a 1º y 2º de ESO en el equipo de rescate de Wednesday. El reto: ayudarla a escapar… ¡todo en inglés!\n🗝️ Cada equipo tenía que superar seis estaciones y ganar una llave en cada una:\n1. Mystery Ingredients: emparejar palabras de Halloween con su significado.\n2. The Haunted Library: completar frases con preposiciones (in, on, under…).\n3. Skeleton's Code: pasar frases del presente al pasado.\n4. The Crypt of Questions: rellenar con las question words (who, what, where, when).\n5. Monster Mix-up: ordenar frases desordenadas.\n6. The Door of Shadows: resolver acertijos para abrir la puerta final.\nY entre estación y estación, ¡pistas escondidas por distintos rincones del cole! 🔎\nInglés, trabajo en equipo, nervios y muchísimas risas. Para celebrarlo, un detallito dulce de Halloween de la teacher 🎃",cover:"img/eso1.jpg",gallery:["img/eso2.jpg","img/esc.jpg","img/cards.jpg"],embed:"",links:[],tags:["Halloween","escape room","trabajo en equipo","gramática","Wednesday"],featured:false,real:true},
 {id:"p10",title:"¡Nuestro árbol genealógico! Family and Feelings 🌳",date:"2026-11-19",stage:"adv",course:"1º Primaria",cat:"Proyecto",type:"Tarea final",short:"Abuelos enfadados, hermanitos bebés hambrientos… ¡y mucho inglés! Así cerramos la situación de aprendizaje 1 en 1º de Primaria.",content:"¡Familias, lo hemos conseguido! 🎉 Hemos terminado la situación de aprendizaje 1 y lo hemos celebrado a lo grande: con nuestro árbol genealógico, Family and Feelings.\n👨‍👩‍👧‍👦 Aprendimos los miembros de la familia: mum, dad, grandma, grandpa, brother, sister…\n😄 Aprendimos las emociones: happy, sad, angry, hungry, scared, bored…\n🌳 Y lo juntamos todo en un proyecto final: cada niño y niña creó su árbol y presentó a su familia en inglés, contando cómo se sentía cada uno.\n¡Qué divertido ha sido ver a los abuelos enfadados o a los hermanitos bebés hambrientos! 😂 Se lo han pasado pipa.\nY lo mejor de todo: ¡se están empezando a comunicar en inglés con mucho éxito! 🗣️💪 Estamos muy orgullosas de ellos y ellas.",cover:"img/arb0.jpg",gallery:["img/arb1.jpg","img/arb2.jpg","img/arb3.jpg","img/arb4.jpg","img/arb5.jpg"],embed:"",links:[],tags:["familia","emociones","árbol genealógico","speaking","tarea final"],featured:false,real:true},
@@ -180,7 +225,7 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const fd=d=>{try{return new Date(d).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
 function cover(p){if(p.cover)return`<img class="cover" loading="lazy" src="${esc(p.cover)}" alt="${esc(p.title)}">`;const c=(STAGES[p.stage]||STAGES.adv).col,i=(p.title.length*7)%5;
 return`<svg class="cover" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.title)}"><rect width="320" height="200" fill="${c[0]}"/><circle cx="${60+i*50}" cy="40" r="70" fill="${c[1]}" opacity=".8"/><path d="M0 150q40-40 80 0t80 0 80 0 80 0v50H0z" fill="#fff" opacity=".35"/><text x="18" y="178" font-family="Fraunces,serif" font-size="22" fill="${p.stage==='unlocked'?'#fff':'#1c1b3a'}">${esc(p.title).slice(0,26)}</text></svg>`}
-function card(p,big){return`<button class="card${big?" big":""}" onclick="openP('${esc(p.id)}')" aria-label="Abrir ${esc(p.title)}">${cover(p)}<div class="cb"><div class="meta"><span>${esc((STAGES[p.stage]||{}).n)}</span>${p.course&&p.course!=(STAGES[p.stage]||{}).n?`·<span>${esc(p.course)}</span>`:""}·<span>${fd(p.date)}</span>${p.demo?'<span class="demo">EJEMPLO</span>':""}</div><h3>${esc(p.title)}</h3><p>${esc(p.short)}</p><div class="meta tags">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><span class="more">Descubre más →</span></div></button>`}
+function card(p,big){return`<button class="card${big?" big":""}" onclick="openP('${esc(p.id)}')" aria-label="Abrir ${esc(p.title)}">${cover(p)}<div class="cb"><div class="meta"><span>${esc((STAGES[p.stage]||{}).n)}</span>${p.course&&p.course!=(STAGES[p.stage]||{}).n?`·<span>${esc(p.course)}</span>`:""}·<span>${fd(p.date)}</span>${p.demo?'<span class="demo">EJEMPLO</span>':""}</div><h3>${esc(p.title)}</h3><p>${esc(p.short)}</p>${p.mags?`<span class="demo" style="align-self:flex-start">📖 ${p.mags.length} revistas para hojear</span>`:""}<div class="meta tags">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><span class="more">Descubre más →</span></div></button>`}
 function filtered(){const q=$("q").value.toLowerCase(),c=$("fc").value,t=$("ft").value;
 return vis().filter(p=>(S.stage=="all"||p.stage==S.stage)&&(!c||p.course==c)&&(!t||p.type==t)&&(!q||JSON.stringify(p).toLowerCase().includes(q))).sort((a,b)=>(b.real?1:0)-(a.real?1:0)||b.date.localeCompare(a.date))}
 function opts(id,key,label){const el=$(id),v=el.value,vals=[...new Set(vis().map(p=>p[key]).filter(Boolean))].sort();el.innerHTML=`<option value="">${label}</option>`+vals.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("")}
@@ -203,19 +248,116 @@ function openP(id){const p=POSTS.find(x=>x.id==id);if(!p)return;
 const sl=[`<div class="slide">${cover(p)}</div>`].concat((p.gallery||[]).map(u=>`<div class="slide"><img loading="lazy" src="${esc(u)}" alt="Foto de ${esc(p.title)}"></div>`));
 if(p.video)sl.push(`<div class="slide"><video controls playsinline preload="metadata" src="${esc(p.video)}" aria-label="Vídeo de ${esc(p.title)}"></video></div>`);
 const multi=sl.length>1;
-const car=`<div class="car"><div class="ctrack" id="ctrack" tabindex="0" role="group" aria-label="Fotos y vídeo de la publicación">${sl.join("")}</div>${multi?`<span class="ccount" id="ccount">1/${sl.length}</span><button class="cnav cprev" id="cprev" aria-label="Anterior">‹</button><button class="cnav cnext" id="cnext" aria-label="Siguiente">›</button><div class="dots" id="cdots">${sl.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:""}</div>`;
-$("dbody").innerHTML=car+`<div class="meta" style="margin-top:12px"><span>${esc(STAGES[p.stage].n)}</span>·<span>${esc(p.course)}</span>·<span>${esc(p.cat)}</span>·<span>${fd(p.date)}</span>${p.demo?'<span class="demo">EJEMPLO</span>':""}</div><h2>${esc(p.title)}</h2><p>${esc(p.content||p.short)}</p>${p.embed?`<iframe loading="lazy" src="${esc(p.embed)}" title="${esc(p.title)}" allowfullscreen></iframe>`:""}<div class="links">${(p.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">🔗 ${esc(l.t)}</a>`).join("")}</div><div class="meta">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`;
+const car=p.mags?"":`<div class="car"><div class="ctrack" id="ctrack" tabindex="0" role="group" aria-label="Fotos y vídeo de la publicación">${sl.join("")}</div>${multi?`<span class="ccount" id="ccount">1/${sl.length}</span><button class="cnav cprev" id="cprev" aria-label="Anterior">‹</button><button class="cnav cnext" id="cnext" aria-label="Siguiente">›</button><div class="dots" id="cdots">${sl.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:""}</div>`;
+$("dbody").innerHTML=car+`<div class="meta" style="margin-top:12px"><span>${esc(STAGES[p.stage].n)}</span>·<span>${esc(p.course)}</span>·<span>${esc(p.cat)}</span>·<span>${fd(p.date)}</span>${p.demo?'<span class="demo">EJEMPLO</span>':""}</div><h2>${esc(p.title)}</h2>${shelf(p)}<p>${esc(p.content||p.short)}</p>${p.embed?`<iframe loading="lazy" src="${esc(p.embed)}" title="${esc(p.title)}" allowfullscreen></iframe>`:""}<div class="links">${(p.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">🔗 ${esc(l.t)}</a>`).join("")}</div><div class="meta">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`;
 const tr=$("ctrack");
 if(multi){const dots=[...$("cdots").children],cc=$("ccount"),idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
 tr.addEventListener("scroll",()=>requestAnimationFrame(()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle("on",k==i));cc.textContent=(i+1)+"/"+sl.length;tr.querySelectorAll("video").forEach(v=>{if(!v.paused&&i!=sl.length-1)v.pause()})}),{passive:true});
 const step=d=>tr.scrollTo({left:Math.max(0,Math.min(sl.length-1,idx()+d))*tr.clientWidth,behavior:"smooth"});
 $("cprev").onclick=()=>step(-1);$("cnext").onclick=()=>step(1)}
-if(!dlg.open)dlg.showModal();tr.scrollLeft=0}
+if(!dlg.open)dlg.showModal();if(tr)tr.scrollLeft=0;paintLikes();if(p.mags)loadCounts()}
 dlg.addEventListener("close",()=>{$("dbody").innerHTML=""});
 function go(id){const e=$(id);if(e)e.scrollIntoView({behavior:"smooth"})}
 ["q","fc","ft"].forEach(i=>$(i).addEventListener("input",()=>{S.page=1;render()}));
 let _w=innerWidth;addEventListener("resize",()=>{if((_w<700)!=(innerWidth<700)){_w=innerWidth;render()}});
 render();
+
+/* ===== visor de revistas (efecto pasar hoja + sonido) ===== */
+let CURM=[];
+function shelf(p){if(!p.mags)return"";CURM=p.mags;const rows=[];for(let i=0;i<p.mags.length;i+=3)rows.push(p.mags.slice(i,i+3).map((m,k)=>`<div class="mw"><button class="mcov" onclick="openMag(${i+k})" aria-label="Abrir la revista de ${esc(m.by)}"><img loading="lazy" src="${esc(m.t)}" alt="Portada de la revista de ${esc(m.by)}"><span>${esc(m.by)}</span></button><button class="mlike" data-i="${i+k}" onclick="likeMag(${i+k})" aria-label="Me gusta"></button></div>`).join(""));
+return`<div class="shelf"><div class="shelf-h">📚 Nuestra estantería<small>Toca una revista y pasa las hojas</small><b class="vote">❤️ ¡Dale ♥ a tu favorita! ¿Cuál conseguirá más me gusta?</b></div>${rows.map(r=>`<div class="sh-row">${r}</div>`).join("")}</div>`}
+const MG={bend:95,m:null,t:0,spread:false,leaves:[],sound:true,ctx:null,fs:false,busy:false};
+const mdlg=$("magdlg"),bk=$("book"),inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+try{MG.sound=localStorage.getItem("mag-snd")!=="0"}catch(e){}
+function flipSnd(){if(!MG.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;MG.ctx=MG.ctx||new C();const c=MG.ctx;if(c.state==="suspended")c.resume();
+const mk=(dur,f0,f1,q,g,t0)=>{const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type="bandpass";f.Q.value=q;f.frequency.setValueAtTime(f0,c.currentTime+t0);f.frequency.exponentialRampToValueAtTime(f1,c.currentTime+t0+dur);
+const gn=c.createGain();gn.gain.setValueAtTime(0.0001,c.currentTime+t0);gn.gain.exponentialRampToValueAtTime(g,c.currentTime+t0+dur*.18);gn.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);
+s.connect(f);f.connect(gn);gn.connect(c.destination);s.start(c.currentTime+t0)};
+mk(.42,900,4200,.9,.5,0);mk(.12,500,250,1.2,.25,.38)}catch(e){}}
+function N(){return MG.leaves.length}
+function setA(l,a){/* a: 0..180 grados girados; la hoja se curva como papel blando */
+l.a=a;l.el.style.visibility=(!MG.spread&&a>=179)?"hidden":"visible";
+const K=l.strips.length,amp=(l.dir>0?1:-1)*MG.bend*Math.pow(Math.sin(Math.PI*a/180),.8)/K;let cum=a;
+l.strips.forEach((o,i)=>{const inc=amp*(.45+1.1*i/K);if(i)cum+=inc;o.s.style.transform=`rotateY(${-(i?inc:a)}deg)`;
+const sh=.42*Math.sin(Math.PI*Math.max(0,Math.min(180,cum))/180);o.fr.style.setProperty("--sh",cum<90?sh.toFixed(3):0);o.bk.style.setProperty("--sh",cum>=90?sh.toFixed(3):0)})}
+function zs(){/* z-index segun estado */MG.leaves.forEach((l,i)=>{l.el.style.zIndex=l.drag?N()+5:(l.a>=90?i:N()-i)})}
+function layout(){const st=$("mstage"),W=st.clientWidth,H=st.clientHeight-4,r=595.5/842.25;
+const sp=W/H>=1.3;const pw=Math.floor(Math.min(sp?W/2:W,H*r)*.98),ph=Math.floor(pw/r);
+bk.style.setProperty("--pw",pw+"px");bk.style.setProperty("--ph",ph+"px");bk.classList.toggle("spread",sp);return{sp,pw}}
+function build(){const m=MG.m;const {sp,pw}=layout();const had=MG.leaves.length?MG.spread:null;let cur=0;
+if(had!==null){cur=had?MG.t*2:MG.t}/* pagina visible derecha (0-based) */
+MG.spread=sp;bk.innerHTML="";MG.leaves=[];const urls=Array.from({length:m.n},(_,i)=>m.d+(i+1)+".jpg");
+const K=innerWidth<700?14:20,swp=pw/K;
+const mkLeaf=(f,bk2)=>{const el=document.createElement("div");el.className="leaf";let par=el;const strips=[];
+for(let q=0;q<K;q++){const st=document.createElement("div");st.className="st";st.style.left=(q?swp:0)+"px";st.style.width=(swp+(q<K-1?1.3:0))+"px";
+const fr=document.createElement("div");fr.className="sf";if(f)fr.style.backgroundImage=`url(${f})`;fr.style.backgroundPosition=`${-q*swp}px 0`;
+const bc=document.createElement("div");bc.className="sf sb";if(bk2)bc.style.backgroundImage=`url(${bk2})`;bc.style.backgroundPosition=`${-(pw-(q+1)*swp)}px 0`;
+st.appendChild(fr);st.appendChild(bc);par.appendChild(st);strips.push({s:st,fr,bk:bc});par=st}
+bk.appendChild(el);MG.leaves.push({el,strips,a:0,dir:1})};
+if(sp){for(let k=0;k<Math.ceil(m.n/2);k++)mkLeaf(urls[2*k],urls[2*k+1])}else{for(let k=0;k<m.n;k++)mkLeaf(urls[k],null)}
+MG.t=Math.max(0,Math.min(N(),sp?Math.floor(cur/2):cur));if(!sp&&MG.t>N()-1)MG.t=N()-1;
+MG.leaves.forEach((l,i)=>setA(l,i<MG.t?180:0));zs();place(false)}
+function place(anim){/* centra el libro cuando solo se ve una hoja */
+const pw=parseFloat(getComputedStyle(bk).getPropertyValue("--pw"));let tx=0;if(MG.spread){if(MG.t===0)tx=-pw/2;else if(MG.t===N())tx=pw/2}
+bk.style.transition=anim?"":"none";bk.style.transform=`translateX(${tx}px)`;if(!anim)void bk.offsetWidth;bk.style.transition="";
+const total=MG.m.n;let txt;if(MG.spread){txt=MG.t===0?"Portada":(MG.t===N()&&total%2===0?"Contraportada":`Páginas ${2*MG.t} y ${2*MG.t+1} de ${total}`)}else txt=`Página ${MG.t+1} de ${total}`;
+$("mpos").textContent=txt;$("mprev").disabled=MG.t<=0;$("mnext").disabled=MG.spread?MG.t>=N():MG.t>=N()-1;$("mprev").style.opacity=MG.t<=0?.35:1;$("mnext").style.opacity=$("mnext").disabled?.35:1}
+function turn(dir){/* +1 adelante, -1 atras (boton/teclado/toque) */
+const last=MG.spread?N():N()-1;if(dir>0&&MG.t>=last||dir<0&&MG.t<=0)return;const i=dir>0?MG.t:MG.t-1,l=MG.leaves[i];
+flipSnd();l.dir=dir;l.drag=true;zs();animA(l,dir>0?180:0);MG.t+=dir;place(true);hint()}
+function animA(l,to){/* anima con rAF para sombrear tambien */const from=l.a,t0=performance.now(),D=950;const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+l.el.style.transition="none";function st(n){const p=Math.min(1,(n-t0)/D);setA(l,from+(to-from)*ease(p));if(p<1)requestAnimationFrame(st);else{l.drag=false;zs()}}requestAnimationFrame(st)}
+let hintT;function hint(){const h=$("mhint");h.style.opacity=0;clearTimeout(hintT)}
+/* arrastre con el dedo */
+let dr=null;
+bk.addEventListener("pointerdown",e=>{if(MG.busy)return;dr={x:e.clientX,y:e.clientY,id:e.pointerId,l:null,dir:0,moved:false};try{bk.setPointerCapture(e.pointerId)}catch(_){}});
+bk.addEventListener("pointermove",e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x;
+if(!dr.l){if(Math.abs(dx)<8)return;const dir=dx<0?1:-1,last=MG.spread?N():N()-1;if(dir>0&&MG.t>=last||dir<0&&MG.t<=0){dr=null;return}
+dr.dir=dir;dr.l=MG.leaves[dir>0?MG.t:MG.t-1];dr.l.dir=dir;dr.l.drag=true;zs();dr.moved=true;dr.x0=e.clientX;flipSnd()}
+const pw=parseFloat(getComputedStyle(bk).getPropertyValue("--pw")),p=Math.max(0,Math.min(1,Math.abs(e.clientX-dr.x0)/(pw*1.05)));
+const sign=-(e.clientX-dr.x0)*dr.dir>0?1:0;const q=sign?p:0;setA(dr.l,dr.dir>0?q*180:180-q*180);dr.p=q});
+function endDrag(e){if(!dr||e.pointerId!==dr.id)return;const d=dr;dr=null;
+if(!d.moved){/* toque: bordes */const r=bk.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;
+if(Math.abs(e.clientX-d.x)<8&&Math.abs(e.clientY-d.y)<8){if(MG.spread){turn(fx>.5?1:-1)}else turn(fx>.5?1:-1)}return}
+const l=d.l;if(d.p>.28){/* completar */MG.t+=d.dir;animA(l,d.dir>0?180:0);place(true);hint()}else{/* volver */animA(l,d.dir>0?0:180)}}
+bk.addEventListener("pointerup",endDrag);bk.addEventListener("pointercancel",endDrag);
+$("mprev").onclick=()=>turn(-1);$("mnext").onclick=()=>turn(1);
+mdlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown"){turn(1);e.preventDefault()}else if(e.key==="ArrowLeft"||e.key==="PageUp"){turn(-1);e.preventDefault()}});
+function sndUI(){$("msnd").textContent=MG.sound?"🔊":"🔇";$("msnd").setAttribute("aria-pressed",MG.sound)}
+$("msnd").onclick=()=>{MG.sound=!MG.sound;try{localStorage.setItem("mag-snd",MG.sound?"1":"0")}catch(e){}sndUI();if(MG.sound)flipSnd()};
+const fsOK=()=>document.fullscreenEnabled||document.webkitFullscreenEnabled;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$("mfs").hidden=!fsOK();
+$("mfs").onclick=()=>{try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=document.documentElement;(r.requestFullscreen||r.webkitRequestFullscreen).call(r)}}catch(e){}};
+$("mx").onclick=()=>mdlg.close();
+mdlg.addEventListener("close",()=>{if(MG.fs&&fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}MG.fs=false;bk.innerHTML="";MG.leaves=[];MG.m=null;
+if(new URLSearchParams(location.search).has("revista")){try{history.replaceState(null,"",location.pathname)}catch(e){}}});
+new ResizeObserver(()=>{if(MG.m&&mdlg.open)build()}).observe($("mstage"));
+
+/* me gusta: tu corazón se guarda en tu dispositivo y el total se comparte con un contador gratuito (counterapi.dev) */
+const LK={ns:"ceip-nsra-asuncion",cnt:{}};
+const lkUrl=(i,act)=>"https://api.counterapi.dev/v1/"+LK.ns+"/revista-"+(i+1)+"-megusta"+(act?"/"+act:"");
+function lkFetch(url){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),5000);
+return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(r=>{clearTimeout(t);if(r.status===404||r.status===400)return{count:0};if(!r.ok)throw new Error(r.status);return r.json()})}
+function loadCounts(){MAGS.forEach((m,i)=>lkFetch(lkUrl(i)).then(j=>{const v=Number(j.count);if(isFinite(v)){LK.cnt[i]=Math.max(0,v);paintLikes()}}).catch(()=>{}))}
+function getLikes(){try{return JSON.parse(localStorage.getItem("mag-likes")||"[]")}catch(e){return[]}}
+function lkTxt(i,on){const n=LK.cnt[i];return(on?"♥":"♡")+(n>0?" "+n:"")}
+function paintLikes(){const L=getLikes();document.querySelectorAll(".mlike").forEach(b=>{const i=+b.dataset.i,on=L.includes(i);b.classList.toggle("on",on);b.textContent=lkTxt(i,on);b.setAttribute("aria-pressed",on)});
+if(MG.m){const i=MAGS.indexOf(MG.m),on=L.includes(i);$("mlk").textContent=lkTxt(i,on);$("mlk").style.color=on?"#ff5c8a":"#fff";$("mlk").setAttribute("aria-pressed",on)}}
+function likeMag(i){let L=getLikes();const on=L.includes(i);L=on?L.filter(x=>x!==i):L.concat(i);try{localStorage.setItem("mag-likes",JSON.stringify(L))}catch(e){}
+if(LK.cnt[i]!=null)LK.cnt[i]=Math.max(0,LK.cnt[i]+(on?-1:1));paintLikes();
+lkFetch(lkUrl(i,on?"down":"up")).then(j=>{const v=Number(j.count);if(isFinite(v)){LK.cnt[i]=Math.max(0,v);paintLikes()}}).catch(()=>{});
+const el=document.querySelector('.mlike[data-i="'+i+'"]');if(el&&!on){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}}
+$("mlk").onclick=()=>{if(MG.m){likeMag(MAGS.indexOf(MG.m));const b=$("mlk");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}};
+async function openMag(i,top){const m=CURM[i]||MAGS[i];if(!m)return;
+let fs=false;
+if(inFrame&&!top){/* dentro del iframe: pantalla completa o pestaña nueva */
+ if(fsOK()){try{const r=document.documentElement;await (r.requestFullscreen||r.webkitRequestFullscreen).call(r);fs=true}catch(e){}}
+ if(!fs){const u=location.href.split("#")[0].split("?")[0]+"?revista="+MAGS.indexOf(m);const w=window.open(u,"_blank");if(w)return}}
+MG.m=m;MG.fs=fs;MG.busy=false;$("mtitle").textContent="Revista de "+m.by;$("mtab").hidden=!inFrame;$("mtab").onclick=()=>window.open(location.href.split("#")[0].split("?")[0]+"?revista="+MAGS.indexOf(m),"_blank");
+sndUI();paintLikes();$("mhint").style.opacity=1;if(!mdlg.open)mdlg.showModal();MG.leaves=[];requestAnimationFrame(()=>{build();$("mx").focus({preventScroll:true})})}
+(function(){const q=new URLSearchParams(location.search).get("revista");if(q!==null&&MAGS[+q])setTimeout(()=>openMag(+q,true),50)})();
 /* iframe height */
 function sendH(){try{parent.postMessage({type:"mec-height",height:document.documentElement.scrollHeight},"*")}catch(e){}}
 if(window.ResizeObserver)new ResizeObserver(sendH).observe(document.body);addEventListener("load",sendH);
